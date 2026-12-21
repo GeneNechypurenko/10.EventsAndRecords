@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="01.Events/01.Events.csproj" />
+  <Project Path="02.Records/02.Records.csproj" />
+  <Project Path="03.ExtensionMethods/03.ExtensionMethods.csproj" />
+  <Project Path="HomeWork10/HomeWork10.csproj" />
+</Solution>
