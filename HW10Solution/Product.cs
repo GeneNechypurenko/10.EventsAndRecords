@@ -1,34 +1,33 @@
-﻿
-/*
-    1. Оголосіть клас Product з автовластивостями string Name { get; }, decimal Price { get; private set; }, конструктором і подією
-       public event Action<Product>? PriceDropped.
-    2. Додайте метод void ChangePrice(decimal newPrice): якщо newPrice не більша за 0 — киньте ArgumentOutOfRangeException. Інакше
-       запам'ятайте стару ціну, збережіть нову і викличте подію, але лише тоді, коли нова ціна менша за стару.
- */
+﻿namespace Shop;
 
+// Рівень 1
 internal class Product
 {
     public string Name { get; }
-
     public decimal Price { get; private set; }
 
+    //  1. Що доведеться змінити в класі Product, щоб про зниження ціни дізнавався ще й відділ реклами?
+    //  3. Що саме забороняє робити з PriceDropped у Program.cs слово event?
     public event Action<Product>? PriceDropped;
 
     public Product(string name, decimal price)
     {
-        Name = name;
-        Price = price;
+        this.Name = name;
+        this.Price = price;
     }
 
     public void ChangePrice(decimal newPrice)
     {
-        if(newPrice < 0)
+        if (newPrice <= 0)
         {
-            throw new ArgumentOutOfRangeException(nameof(newPrice));
+            throw new ArgumentOutOfRangeException(nameof(newPrice), "Ціна має бути більшою за 0");
         }
-        decimal oldPrice = Price;
-        Price = newPrice;
-        PriceDropped?.Invoke(this);
+        decimal oldPrice = this.Price;
+        this.Price = newPrice;                        // спершу нова ціна, потім подія: підписники мають побачити вже нову
+        if (newPrice < oldPrice)
+        {
+            //  2. Навіщо у виклику PriceDropped?.Invoke(this) стоїть знак ?. ?
+            this.PriceDropped?.Invoke(this);
+        }
     }
 }
-
